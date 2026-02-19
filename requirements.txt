@@ -1,0 +1,9 @@
+scikit-learn
+joblib
+SpeechRecognition
+pyaudio
+opencv-python 
+fer
+mtcnn
+fastapi 
+uvicorn
