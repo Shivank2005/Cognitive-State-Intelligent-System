@@ -25,10 +25,13 @@ class FusionModel:
         total_weight = 0
 
         for key, value in available.items():
-            confidence = value.get("confidence", 1.0)  # ← default if missing
+            confidence = value.get("confidence", 1.0)
             weight = self.base_weights[key] * confidence
             dynamic_weights[key] = weight
             total_weight += weight
+
+        if total_weight == 0:
+            return {"fusion_score": 0, "cognitive_state": "Unknown"}
 
         fusion_score = 0
 
@@ -37,11 +40,25 @@ class FusionModel:
 
             if key == "face":
                 fusion_score += normalized_weight * value["face_score"]
+
             elif key == "speech":
                 fusion_score += normalized_weight * value["speech_score"]
+
             elif key == "text":
                 fusion_score += normalized_weight * value["text_sentiment_score"]
+
             elif key == "physio":
                 fusion_score -= normalized_weight * value["stress_score"]
 
-        return {"fusion_score": fusion_score}
+        # Cognitive state interpretation
+        if fusion_score > 0.4:
+            state = "Positive / Engaged"
+        elif fusion_score < -0.4:
+            state = "Negative / Distressed"
+        else:
+            state = "Neutral / Stable"
+
+        return {
+            "fusion_score": fusion_score,
+            "cognitive_state": state
+        }

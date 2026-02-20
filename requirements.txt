@@ -1,9 +1,45 @@
-scikit-learn
+
 joblib
 SpeechRecognition
 pyaudio
-opencv-python 
+
 fer
 mtcnn
-fastapi 
-uvicorn
+
+# Web Framework
+Flask==3.0.0
+
+# Core ML
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+
+# Deep Learning (choose ONE framework)
+torch==2.2.2
+torchvision==0.17.2
+
+# OR if using TensorFlow instead of PyTorch
+# tensorflow==2.15.0
+
+# Face Processing
+opencv-python==4.9.0.80
+Pillow==10.3.0
+
+# Speech Processing
+librosa==0.10.1
+soundfile==0.12.1
+
+# NLP
+transformers==4.41.1
+nltk==3.8.1
+
+# EEG / Signal Processing
+scipy==1.13.0
+
+# Utilities
+matplotlib==3.8.4
+tqdm==4.66.4
+
+# Optional (for production)
+gunicorn==21.2.0
+
